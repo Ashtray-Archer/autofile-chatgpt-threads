@@ -3,7 +3,7 @@ name: API contract
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [autofile-chatgpt-threads]
 
 permissions:
   contents: read
