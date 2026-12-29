@@ -30,6 +30,10 @@ jobs:
         uses: isomorphisms/ai-ci/ick-host@2843a804fea1bbc4e3e40b6c236064bb1d41f316
       - name: Compile and exercise synthetic transport
         run: make check ICK="${{ steps.ick.outputs.compiler }}"
+      - name: Verify read-only filing decisions with a synthetic transport
+        env:
+          ICK: ${{ steps.ick.outputs.compiler }}
+        run: tests/filing-review/run-fixture.sh
       - name: Compile shared toolchain verifier through ICK
         run: '"${{ steps.ick.outputs.compiler }}" -fno-link-libatomic -std=c11 -O2 .qualification/aici/src/aici.c -o build/toolchain-check'
       - name: Require declared ICK toolchain

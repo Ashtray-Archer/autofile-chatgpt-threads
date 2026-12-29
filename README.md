@@ -20,6 +20,10 @@ make check ICK=/verified/ick
 
 No test contacts ChatGPT or reads user data.
 
+[Review proposed assignments offline](filing-review/README.md) with a supplied
+scorer and an explicit topic-to-Project mapping. The review records proposals
+and corrections. It cannot approve or move a conversation.
+
 Maintained builds require the qualified ICK producer declared in
 `ci/build-toolchain.tsv`. A generic host compiler may be used only for an
 explicitly labelled local diagnostic; it is not acceptance evidence.
